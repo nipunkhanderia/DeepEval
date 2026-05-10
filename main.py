@@ -42,4 +42,22 @@ model = GroqModel(
     model="llama-3.3-70b-versatile"
 )
 
-# ... rest of your code unchanged
+
+answer_relevancy_metrics = AnswerRelevancyMetric(
+    model=model,
+    async_mode=False,
+    include_reason=False
+)
+
+test_case = LLMTestCase(
+    input="Who is the current President of United States?",
+    actual_output="Biden",
+    retrieval_context=["Joe Biden serves as the current President of America"]
+)
+
+evaluate(test_cases=[test_case], 
+         metrics=[answer_relevancy_metrics], 
+         async_config=AsyncConfig(run_async=False))
+
+# answer_relevancy_metrics.measure(test_case)
+# print(answer_relevancy_metrics.score)
